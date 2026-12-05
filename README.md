@@ -5,11 +5,11 @@ A modern, responsive Cambodian fashion e-commerce website built with HTML5, CSS3
 ## Features
 
 ### Pages
-- **index.html** - Homepage with hero, featured products, new arrivals, categories, promo banner, newsletter
-- **shop.html** - Full product catalog with search, filters (category, size, color, price), sorting
-- **checkout.html** - 3-step checkout (Information → Payment → Review) with COD & KHQR payment
-- **about.html** - Brand story, mission/vision, values, fashion gallery, team
-- **contact.html** - Contact info, contact form, FAQ accordion, location map
+- **html/index.html** - Homepage with hero, featured products, new arrivals, categories, promo banner, newsletter
+- **html/shop.html** - Full product catalog with search, filters (category, size, color, price), sorting
+- **html/checkout.html** - 3-step checkout (Information → Payment → Review) with COD & KHQR payment
+- **html/about.html** - Brand story, mission/vision, values, fashion gallery, team
+- **html/contact.html** - Contact info, contact form, FAQ accordion, location map
 
 ### Core Functionality
 - **Shopping Cart** - Persistent localStorage cart with quantity controls, variant selection
@@ -33,11 +33,12 @@ A modern, responsive Cambodian fashion e-commerce website built with HTML5, CSS3
 
 ```
 fashion-store/
-├── index.html
-├── shop.html
-├── checkout.html
-├── about.html
-├── contact.html
+├── html/
+│   ├── index.html
+│   ├── shop.html
+│   ├── checkout.html
+│   ├── about.html
+│   └── contact.html
 ├── css/
 │   ├── reset.css       # Browser defaults and accessibility basics
 │   └── style.css       # Design tokens, shared components, page styles, and breakpoints
@@ -47,12 +48,12 @@ fashion-store/
 └── README.md
 ```
 
-The five HTML files are the page entry points. They share the stylesheet and JavaScript file; page-specific code initializes only when that page's elements are present. In `script.js`, section headings group configuration and product data, shared utilities, cart and wishlist, product rendering, and page-specific behavior.
+The five HTML files in `html/` are the page entry points. They share the stylesheet and JavaScript file; page-specific code initializes only when that page's elements are present. In `script.js`, section headings group configuration and product data, shared utilities, cart and wishlist, product rendering, and page-specific behavior.
 
 ## Setup
 
 1. Clone or download the project
-2. Open `index.html` in a browser, or serve the project with a local server:
+2. Open `html/index.html` in a browser, or serve the project with a local server:
 
 ```bash
 # Python 3
@@ -65,7 +66,9 @@ npx serve
 php -S localhost:8000
 ```
 
-3. Visit `http://localhost:8000`
+3. Visit `http://localhost:8000/html/`
+
+In VS Code, restart Live Server to apply the workspace root setting, then visit `http://127.0.0.1:5502/`.
 
 ## Configuration
 

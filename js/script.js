@@ -97,8 +97,8 @@ const PRODUCTS = [
     category: "T-Shirts",
     price: 15.0,
     salePrice: 12.0,
-    image: "images/product1.jpg",
-    images: ["images/product1.jpg"],
+    image: "../images/product1.jpg",
+    images: ["../images/product1.jpg"],
     sizes: ["S", "M", "L", "XL"],
     colors: [
       { name: "White", code: "#FFFFFF", border: "#D4CCC0" },
@@ -120,8 +120,8 @@ const PRODUCTS = [
     category: "Pants",
     price: 35.0,
     salePrice: null,
-    image: "images/product2.jpg",
-    images: ["images/product2.jpg"],
+    image: "../images/product2.jpg",
+    images: ["../images/product2.jpg"],
     sizes: ["28", "30", "32", "34", "36"],
     colors: [
       { name: "Light Blue", code: "#9EC5E0" },
@@ -142,8 +142,8 @@ const PRODUCTS = [
     category: "Shirts",
     price: 28.0,
     salePrice: 22.0,
-    image: "images/product3.jpg",
-    images: ["images/product3.jpg"],
+    image: "../images/product3.jpg",
+    images: ["../images/product3.jpg"],
     sizes: ["S", "M", "L", "XL"],
     colors: [
       { name: "White", code: "#FFFFFF", border: "#D4CCC0" },
@@ -165,8 +165,8 @@ const PRODUCTS = [
     category: "Shorts",
     price: 22.0,
     salePrice: null,
-    image: "images/product4.jpg",
-    images: ["images/product4.jpg"],
+    image: "../images/product4.jpg",
+    images: ["../images/product4.jpg"],
     sizes: ["28", "30", "32", "34"],
     colors: [
       { name: "Khaki", code: "#C3B091" },
@@ -188,8 +188,8 @@ const PRODUCTS = [
     category: "T-Shirts",
     price: 45.0,
     salePrice: 38.0,
-    image: "images/product5.jpg",
-    images: ["images/product5.jpg"],
+    image: "../images/product5.jpg",
+    images: ["../images/product5.jpg"],
     sizes: ["S", "M", "L", "XL"],
     colors: [
       { name: "Black", code: "#1E1D1B" },
@@ -211,8 +211,8 @@ const PRODUCTS = [
     category: "Shirts",
     price: 25.0,
     salePrice: null,
-    image: "images/product6.jpg",
-    images: ["images/product6.jpg"],
+    image: "../images/product6.jpg",
+    images: ["../images/product6.jpg"],
     sizes: ["S", "M", "L", "XL"],
     colors: [
       { name: "White", code: "#FFFFFF", border: "#D4CCC0" },
@@ -234,8 +234,8 @@ const PRODUCTS = [
     category: "Pants",
     price: 30.0,
     salePrice: 25.0,
-    image: "images/product1.jpg",
-    images: ["images/product1.jpg"],
+    image: "../images/product7.jpg",
+    images: ["../images/product7.jpg"],
     sizes: ["S", "M", "L", "XL"],
     colors: [
       { name: "Black", code: "#1E1D1B" },
@@ -256,8 +256,8 @@ const PRODUCTS = [
     category: "Shirts",
     price: 55.0,
     salePrice: 45.0,
-    image: "images/product2.jpg",
-    images: ["images/product2.jpg"],
+    image: "../images/product8.jpg",
+    images: ["../images/product8.jpg"],
     sizes: ["S", "M", "L", "XL"],
     colors: [
       { name: "Light Blue", code: "#9EC5E0" },
@@ -369,7 +369,7 @@ function createGarmentSvgDataUri(
        <text x="170" y="370" font-family="sans-serif" font-size="11" fill="#66615B" text-anchor="middle">${escapeHtml(subtitle || "Fashion Store Cambodia")}</text>`
       : "";
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+  const svg = `<svg xmlns="http&#58;//www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
     <defs>${bgGradient}</defs>
     <rect width="100%" height="100%" fill="url(#g)"/>
     ${silhouette}
@@ -395,6 +395,10 @@ function getProductFallbackImage(product) {
     product.name,
     product.category,
   );
+}
+
+function getProductImageSrc(product) {
+  return product.image || getProductFallbackImage(product);
 }
 
 // ============================================================
@@ -950,6 +954,7 @@ function createProductCard(product, options = {}) {
   const isLowStock = product.stock > 0 && product.stock <= 5;
   const inWishlist = Wishlist.isInWishlist(product.id);
   const fallbackSrc = getProductFallbackImage(product);
+  const imageSrc = getProductImageSrc(product);
 
   const badges = [];
   if (isNew) badges.push('<span class="badge badge-new">New</span>');
@@ -963,7 +968,7 @@ function createProductCard(product, options = {}) {
     <article class="product-card" data-product-id="${product.id}" role="listitem">
       <div class="product-image-wrapper" data-action="quick-view" data-product-id="${product.id}">
         <div class="product-badges">${badges.join("")}</div>
-        <img src="${product.image}" alt="${escapeHtml(product.name)}" loading="lazy"
+        <img src="${imageSrc}" alt="${escapeHtml(product.name)}" loading="lazy"
              onerror="this.onerror=null;this.src='${fallbackSrc}'">
       </div>
       <div class="product-info">
@@ -1066,12 +1071,13 @@ function openQuickView(productId) {
   );
   const inWishlist = Wishlist.isInWishlist(product.id);
   const fallbackSrc = getProductFallbackImage(product);
+  const imageSrc = getProductImageSrc(product);
 
   body.innerHTML = `
     <div class="row g-4 align-items-center">
       <div class="col-md-5">
         <div class="quick-view-image">
-          <img src="${product.image}" alt="${escapeHtml(product.name)}" onerror="this.onerror=null;this.src='${fallbackSrc}'">
+          <img src="${imageSrc}" alt="${escapeHtml(product.name)}" onerror="this.onerror=null;this.src='${fallbackSrc}'">
         </div>
       </div>
       <div class="col-md-7">
@@ -1783,10 +1789,11 @@ function renderCart() {
   container.innerHTML = cartItems
     .map((item) => {
       const fallbackSrc = getProductFallbackImage(item.product);
+      const imageSrc = getProductImageSrc(item.product);
       return `
       <div class="cart-item" data-cart-id="${item.id}">
         <div class="cart-item-image">
-          <img src="${item.product.image}" alt="${escapeHtml(item.product.name)}" loading="lazy"
+          <img src="${imageSrc}" alt="${escapeHtml(item.product.name)}" loading="lazy"
                onerror="this.onerror=null;this.src='${fallbackSrc}'">
         </div>
         <div class="cart-item-details">
@@ -1913,10 +1920,11 @@ function renderWishlistDrawer() {
     .map((p) => {
       const price = p.salePrice || p.price;
       const fallbackSrc = getProductFallbackImage(p);
+      const imageSrc = getProductImageSrc(p);
       return `
       <div class="cart-item" data-product-id="${p.id}">
         <div class="cart-item-image">
-          <img src="${p.image}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${fallbackSrc}'">
+          <img src="${imageSrc}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${fallbackSrc}'">
         </div>
         <div class="cart-item-details">
           <h4 class="cart-item-title">${escapeHtml(p.name)}</h4>
@@ -2013,10 +2021,11 @@ function renderCheckoutItems() {
   container.innerHTML = cartItems
     .map((item) => {
       const fallbackSrc = getProductFallbackImage(item.product);
+      const imageSrc = getProductImageSrc(item.product);
       return `
       <div class="order-item" data-cart-id="${item.id}">
         <div class="order-item-image">
-          <img src="${item.product.image}" alt="${escapeHtml(item.product.name)}" loading="lazy"
+          <img src="${imageSrc}" alt="${escapeHtml(item.product.name)}" loading="lazy"
                onerror="this.onerror=null;this.src='${fallbackSrc}'">
         </div>
         <div class="order-item-details">
@@ -2463,7 +2472,7 @@ function placeOrder() {
       productId: item.product.id,
       name: item.product.name,
       category: item.product.category,
-      image: item.product.image,
+      image: getProductImageSrc(item.product),
       size: item.size,
       color: item.color,
       quantity: item.quantity,
@@ -2940,10 +2949,10 @@ function initHomePage() {
   const categoryContainer = $("#category-cards");
   if (categoryContainer) {
     const categories = [
-      { name: "T-Shirts", image: "images/product1.jpg" },
-      { name: "Shirts", image: "images/product3.jpg" },
-      { name: "Pants", image: "images/product2.jpg" },
-      { name: "Shorts", image: "images/product4.jpg" },
+      { name: "T-Shirts", image: "../images/product1.jpg" },
+      { name: "Shirts", image: "../images/product3.jpg" },
+      { name: "Pants", image: "../images/product2.jpg" },
+      { name: "Shorts", image: "../images/product4.jpg" },
     ].map((cat) => ({
       ...cat,
       count: PRODUCTS.filter((p) => p.category === cat.name).length,
@@ -2958,7 +2967,7 @@ function initHomePage() {
         );
         return `
         <a href="shop.html?category=${encodeURIComponent(cat.name)}" class="category-card" role="listitem">
-          <img src="${cat.image}" alt="${escapeHtml(cat.name)}" loading="lazy"
+          <img src="${cat.image || fallbackSrc}" alt="${escapeHtml(cat.name)}" loading="lazy"
                onerror="this.onerror=null;this.src='${fallbackSrc}'">
           <div class="category-overlay">
             <h3 class="category-name">${escapeHtml(cat.name)}</h3>
