@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Fashion Store Cambodia - Get in touch via Telegram, Facebook, Email. FAQ, delivery info, and customer support.">
+    <meta name="keywords" content="contact, fashion store Cambodia, customer support, FAQ, delivery, Telegram, Facebook">
+    <title>Contact Us — Fashion Store Cambodia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body class="contact-page">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container announcement-bar-inner">
+            <p class="announcement-text">
+                <i class="bi bi-truck" aria-hidden="true"></i>
+                <span>Free nationwide shipping on orders over <strong>$50</strong> • COD &amp; KHQR accepted</span>
+            </p>
+            <button type="button" class="promo-pill-btn" data-copy-code="WELCOME10" title="Click to copy promo code">
+                <i class="bi bi-tag-fill" aria-hidden="true"></i> Use <strong>WELCOME10</strong> for 10% off
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar navbar-expand-lg" role="banner">
+        <nav class="container" aria-label="Main navigation">
+            <a href="index.html" class="navbar-brand" aria-label="Fashion Store Home">
+                <img src="images/logo.svg" alt="" width="40" height="40">
+                <span>Fashion Store</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 d-lg-none">
+                <a href="#" class="cart-icon" data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Shopping bag">
+                    <i class="bi bi-bag fs-5"></i>
+                    <span class="cart-count" style="display: none;">0</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="bi bi-list navbar-toggler-icon"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0" role="menubar">
+                    <li role="none"><a href="index.html" class="nav-link" role="menuitem">Home</a></li>
+                    <li role="none"><a href="shop.html" class="nav-link" role="menuitem">Shop</a></li>
+                    <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
+                    <li role="none"><a href="contact.html" class="nav-link active" role="menuitem" aria-current="page">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <div class="currency-selector" role="group" aria-label="Currency selection">
+                        <select aria-label="Select currency" data-currency-selector>
+                            <option value="USD">USD ($)</option>
+                            <option value="KHR">KHR (៛)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="header-icon-btn" data-bs-toggle="modal" data-bs-target="#wishlistModal" aria-label="Saved wishlist items" title="Wishlist">
+                        <i class="bi bi-heart fs-6"></i>
+                        <span id="wishlist-count" class="wishlist-count" style="display: none;">0</span>
+                    </button>
+
+                    <a href="#" class="cart-icon d-none d-lg-inline-flex" data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Shopping bag" title="Shopping Bag">
+                        <i class="bi bi-bag fs-6"></i>
+                        <span id="cart-count" class="cart-count" style="display: none;">0</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Slide-Over Cart Modal -->
+    <div class="modal fade cart-modal" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel"><i class="bi bi-bag text-terracotta me-2"></i>Shopping Bag</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-empty" class="cart-empty" style="display: none;">
+                        <i class="bi bi-bag-x"></i>
+                        <h5>Your bag is empty</h5>
+                        <p class="text-muted small">Add a few pieces from our collection to get started.</p>
+                        <a href="shop.html" class="btn btn-primary mt-2" data-bs-dismiss="modal">Explore Collection</a>
+                    </div>
+                    <div id="cart-items" class="cart-items"></div>
+                </div>
+                <div class="modal-footer" id="cart-summary" style="display: none;">
+                    <div class="cart-summary">
+                        <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+                        <div class="summary-row"><span>Shipping</span><span>Calculated at checkout</span></div>
+                        <div class="summary-row total"><span>Estimated Total</span><span id="cart-total">$0.00</span></div>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg" id="cart-checkout-btn">
+                        <i class="bi bi-lock-fill me-1"></i> Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        <header class="page-header" aria-labelledby="contact-hero-title">
+            <div class="page-header-content container">
+                <span class="section-eyebrow text-white-50">Customer Care</span>
+                <h1 id="contact-hero-title" class="page-header-title">Contact Us</h1>
+                <p class="page-header-subtitle">Sizing questions, delivery updates, or wholesale inquiries — we're here to help.</p>
+            </div>
+        </header>
+
+        <!-- Contact Info Cards -->
+        <section class="section" aria-labelledby="contact-info-title">
+            <div class="container">
+                <header class="text-center mb-5" data-animate>
+                    <span class="section-eyebrow">Direct Channels</span>
+                    <h2 id="contact-info-title" class="section-title">Get In Touch</h2>
+                    <p class="text-muted">Choose your preferred way to reach our Phnom Penh team</p>
+                </header>
+
+                <div class="contact-info" role="list">
+                    <article class="contact-card" role="listitem" data-animate>
+                        <div class="contact-icon"><i class="bi bi-telegram"></i></div>
+                        <h4>Telegram</h4>
+                        <p>Fastest reply (under 1 hr)</p>
+                        <a href="https://t.me/fashionstore_kh" target="_blank" rel="noopener" class="btn btn-primary btn-sm mt-3">Chat Now <i class="bi bi-arrow-right"></i></a>
+                    </article>
+
+                    <article class="contact-card" role="listitem" data-animate>
+                        <div class="contact-icon"><i class="bi bi-facebook"></i></div>
+                        <h4>Messenger</h4>
+                        <p>Daily 8:00 AM – 8:00 PM</p>
+                        <a href="https://facebook.com/fashionstorekh" target="_blank" rel="noopener" class="btn btn-primary btn-sm mt-3">Message <i class="bi bi-arrow-right"></i></a>
+                    </article>
+
+                    <article class="contact-card" role="listitem" data-animate>
+                        <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+                        <h4>Email</h4>
+                        <p>Detailed &amp; bulk inquiries</p>
+                        <a href="mailto:info@fashionstore.kh" class="btn btn-primary btn-sm mt-3">Email Us <i class="bi bi-arrow-right"></i></a>
+                    </article>
+
+                    <article class="contact-card" role="listitem" data-animate>
+                        <div class="contact-icon"><i class="bi bi-clock"></i></div>
+                        <h4>Delivery Hours</h4>
+                        <p>Mon–Sat: 8AM – 6PM</p>
+                        <p class="text-muted small mt-1">Sun: 9AM – 4PM</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="section bg-alt" aria-labelledby="form-title">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="contact-form-wrapper" data-animate>
+                            <h2 id="form-title" class="contact-form-title">Send Us a Message</h2>
+                            <p class="text-muted small mb-4">Fill out the form below and our team will reply within 24 hours.</p>
+
+                            <form id="contact-form" class="needs-validation" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="contact-firstName" class="form-label">First Name <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="contact-firstName" name="firstName" required autocomplete="given-name" placeholder="Sokha">
+                                        <div class="invalid-feedback">Please enter your first name.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="contact-lastName" class="form-label">Last Name <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="contact-lastName" name="lastName" required autocomplete="family-name" placeholder="Chan">
+                                        <div class="invalid-feedback">Please enter your last name.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="contact-email" class="form-label">Email Address <span class="required">*</span></label>
+                                        <input type="email" class="form-control" id="contact-email" name="email" required autocomplete="email" placeholder="sokha@example.com">
+                                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="contact-phone" class="form-label">Phone Number <span class="required">*</span></label>
+                                        <input type="tel" class="form-control" id="contact-phone" name="phone" required autocomplete="tel" placeholder="+855 12 345 678" pattern="\+855\s?\d{1,2}\s?\d{3}\s?\d{3,4}">
+                                        <div class="invalid-feedback">Please enter a valid Cambodian phone number.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="contact-subject" class="form-label">Topic <span class="required">*</span></label>
+                                        <select class="form-select" id="contact-subject" name="subject" required>
+                                            <option value="">Select a topic</option>
+                                            <option value="order">Order Inquiry</option>
+                                            <option value="shipping">Shipping &amp; Delivery</option>
+                                            <option value="return">Returns &amp; Exchanges</option>
+                                            <option value="payment">Payment Issues</option>
+                                            <option value="product">Sizing &amp; Product Question</option>
+                                            <option value="wholesale">Wholesale Inquiry</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a topic.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="contact-message" class="form-label">Message <span class="required">*</span></label>
+                                        <textarea class="form-control" id="contact-message" name="message" rows="4" required placeholder="Tell us how we can help you..."></textarea>
+                                        <div class="invalid-feedback">Please enter your message.</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="bi bi-send"></i> Send Message
+                                    </button>
+                                </div>
+                            </form>
+
+                            <p class="text-center mt-3 mb-0 text-muted small">
+                                By submitting this form, you agree to our <a href="#" data-info-modal="privacy">Privacy Policy</a>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Showroom Location -->
+        <section class="section bg-alt" aria-labelledby="location-title">
+            <div class="container">
+                <div class="showroom-layout">
+                    <div class="showroom-visual" data-animate>
+                        <img src="images/showroom-pexels-8386651.jpg" alt="Bright boutique with pastel clothing racks and a large green plant" loading="lazy">
+                    </div>
+                    <div class="showroom-copy">
+                        <span class="section-eyebrow">Visit our studio</span>
+                        <h2 id="location-title" class="section-title">Showroom &amp; Pickup Point</h2>
+                        <h3 class="showroom-name">Fashion Store Studio Showroom</h3>
+                        <p class="showroom-address"><i class="bi bi-geo-alt" aria-hidden="true"></i> BKK1, Chamkar Mon, Phnom Penh, Cambodia</p>
+                        <p class="showroom-note">Same-day courier pickup available.</p>
+                        <a href="https://t.me/fashionstore_kh" target="_blank" rel="noopener" class="btn btn-primary">
+                            Request Pickup Pin on Telegram <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section bg-alt" aria-labelledby="faq-title">
+            <div class="container">
+                <header class="text-center mb-5" data-animate>
+                    <span class="section-eyebrow">Answers</span>
+                    <h2 id="faq-title" class="section-title">Frequently Asked Questions</h2>
+                </header>
+
+                <div class="faq-list" role="list" aria-label="Frequently asked questions">
+                    <article class="faq-item" role="listitem" data-animate>
+                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-1" id="faq-question-1">
+                            <span>How can I place an order?</span>
+                            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
+                            <p>Browse our <a href="shop.html">collection</a>, select your preferred size and color, add items to your bag, and complete checkout with COD or KHQR. You can also send screenshots directly to <a href="https://t.me/fashionstore_kh" target="_blank" rel="noopener">@fashionstore_kh</a> on Telegram.</p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item" role="listitem" data-animate>
+                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-2" id="faq-question-2">
+                            <span>Do you deliver across Cambodia?</span>
+                            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2">
+                            <p>Yes! We deliver to all 25 provinces. Shipping is <strong>free on orders over $50</strong>, otherwise flat rates apply:</p>
+                            <ul>
+                                <li><strong>Phnom Penh:</strong> $1.50 (1–2 business days)</li>
+                                <li><strong>Nearby provinces (Kandal, Takeo, etc.):</strong> $2.50 (2–3 business days)</li>
+                                <li><strong>Other provinces:</strong> $3.50 (3–5 business days)</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="faq-item" role="listitem" data-animate>
+                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-3" id="faq-question-3">
+                            <span>What payment methods do you accept?</span>
+                            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3">
+                            <ul>
+                                <li><strong>Cash on Delivery (COD):</strong> Pay directly upon receiving your package nationwide.</li>
+                                <li><strong>KHQR:</strong> Scan at checkout with ABA, ACLEDA, Wing, or any Bakong banking app.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="faq-item" role="listitem" data-animate>
+                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-4" id="faq-question-4">
+                            <span>Can I exchange or return products?</span>
+                            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4">
+                            <p>Yes, we offer a 7-day exchange and return window for unworn, unwashed items with original tags attached. See our <a href="#" data-info-modal="returns">Returns &amp; Exchanges policy</a> for details.</p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item" role="listitem" data-animate>
+                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-5" id="faq-question-5">
+                            <span>How do I track my order?</span>
+                            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5">
+                            <p>You can inspect your saved receipts on the <a href="checkout.html#order-history-section">Order History section</a> or message our team on Telegram with your Order ID.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section" aria-labelledby="contact-cta-title">
+            <div class="container">
+                <div class="text-center" data-animate>
+                    <h2 id="contact-cta-title" class="section-title">Still Have Questions?</h2>
+                    <p class="text-muted mt-2 mb-4">Our team is happy to help with sizing, bulk orders, or delivery timing.</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="https://t.me/fashionstore_kh" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                            <i class="bi bi-telegram"></i> Chat on Telegram
+                        </a>
+                        <a href="mailto:info@fashionstore.kh" class="btn btn-outline btn-lg">
+                            <i class="bi bi-envelope"></i> Email Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo" aria-label="Fashion Store Home">
+                        <img src="images/logo.svg" alt="" width="42" height="42" loading="lazy">
+                        <span>Fashion Store</span>
+                    </a>
+                    <p class="footer-desc">Modern everyday fashion for Cambodia. Quality fabrics and fair pricing delivered nationwide.</p>
+                    <div class="social-links" role="list" aria-label="Social media links">
+                        <a href="https://t.me/fashionstore_kh" target="_blank" rel="noopener" class="social-link" aria-label="Telegram" role="listitem"><i class="bi bi-telegram"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" aria-label="Facebook" role="listitem"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram" role="listitem"><i class="bi bi-instagram"></i></a>
+                        <a href="mailto:info@fashionstore.kh" class="social-link" aria-label="Email" role="listitem"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+
+                <nav class="footer-nav" aria-label="Shop links">
+                    <h3 class="footer-title">Shop</h3>
+                    <ul class="footer-links" role="list">
+                        <li><a href="shop.html">All Products</a></li>
+                        <li><a href="shop.html?category=T-Shirts">T-Shirts &amp; Hoodies</a></li>
+                        <li><a href="shop.html?category=Shirts">Shirts &amp; Jackets</a></li>
+                        <li><a href="shop.html?category=Pants">Pants &amp; Jeans</a></li>
+                        <li><a href="shop.html?category=Shorts">Shorts</a></li>
+                        <li><a href="shop.html?filter=newest">New Arrivals</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav" aria-label="Support links">
+                    <h3 class="footer-title">Support</h3>
+                    <ul class="footer-links" role="list">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html#faq">FAQ</a></li>
+                        <li><a href="#" data-info-modal="shipping-info">Shipping Info</a></li>
+                        <li><a href="#" data-info-modal="returns">Returns &amp; Exchanges</a></li>
+                        <li><a href="#" data-info-modal="size-guide">Size Guide</a></li>
+                        <li><a href="checkout.html#order-history-section">Track Order</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer-contact" aria-label="Contact information">
+                    <h3 class="footer-title">Contact</h3>
+                    <address class="footer-contact-item" style="font-style: normal;"><i class="bi bi-geo-alt"></i><span>Phnom Penh, Cambodia</span></address>
+                    <address class="footer-contact-item" style="font-style: normal;"><i class="bi bi-telephone"></i><span><a href="tel:+85512345678">+855 12 345 678</a></span></address>
+                    <address class="footer-contact-item" style="font-style: normal;"><i class="bi bi-envelope"></i><span><a href="mailto:info@fashionstore.kh">info@fashionstore.kh</a></span></address>
+                    <address class="footer-contact-item" style="font-style: normal;"><i class="bi bi-telegram"></i><span><a href="https://t.me/fashionstore_kh" target="_blank" rel="noopener">@fashionstore_kh</a></span></address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2026 Fashion Store Cambodia. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#" data-info-modal="privacy">Privacy Policy</a>
+                    <a href="#" data-info-modal="terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

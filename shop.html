@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fashion Store Cambodia - Shop our collection of trendy clothing. T-Shirts, Shirts, Pants, Shorts with delivery across Cambodia.">
+    <meta name="keywords" content="fashion, clothing, Cambodia, online shopping, t-shirts, shirts, pants, shorts, buy clothes">
+    <title>Shop Collection — Fashion Store Cambodia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container announcement-bar-inner">
+            <p class="announcement-text">
+                <i class="bi bi-truck" aria-hidden="true"></i>
+                <span>Free nationwide shipping on orders over <strong>$50</strong> • COD &amp; KHQR accepted</span>
+            </p>
+            <button type="button" class="promo-pill-btn" data-copy-code="WELCOME10" title="Click to copy promo code">
+                <i class="bi bi-tag-fill" aria-hidden="true"></i> Use <strong>WELCOME10</strong> for 10% off
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar navbar-expand-lg" role="banner">
+        <nav class="container" aria-label="Main navigation">
+            <a href="index.html" class="navbar-brand" aria-label="Fashion Store Home">
+                <img src="images/logo.svg" alt="" width="40" height="40">
+                <span>Fashion Store</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 d-lg-none">
+                <a href="#" class="cart-icon" data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Shopping bag">
+                    <i class="bi bi-bag fs-5"></i>
+                    <span class="cart-count" style="display: none;">0</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="bi bi-list navbar-toggler-icon"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0" role="menubar">
+                    <li role="none"><a href="index.html" class="nav-link" role="menuitem">Home</a></li>
+                    <li role="none"><a href="shop.html" class="nav-link active" role="menuitem" aria-current="page">Shop</a></li>
+                    <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
+                    <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <div class="currency-selector" role="group" aria-label="Currency selection">
+                        <select aria-label="Select currency" data-currency-selector>
+                            <option value="USD">USD ($)</option>
+                            <option value="KHR">KHR (៛)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="header-icon-btn" data-bs-toggle="modal" data-bs-target="#wishlistModal" aria-label="Saved wishlist items" title="Wishlist">
+                        <i class="bi bi-heart fs-6"></i>
+                        <span id="wishlist-count" class="wishlist-count" style="display: none;">0</span>
+                    </button>
+
+                    <a href="#" class="cart-icon d-none d-lg-inline-flex" data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Shopping bag" title="Shopping Bag">
+                        <i class="bi bi-bag fs-6"></i>
+                        <span id="cart-count" class="cart-count" style="display: none;">0</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Slide-Over Cart Modal -->
+    <div class="modal fade cart-modal" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel"><i class="bi bi-bag text-terracotta me-2"></i>Shopping Bag</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-empty" class="cart-empty" style="display: none;">
+                        <i class="bi bi-bag-x"></i>
+                        <h5>Your bag is empty</h5>
+                        <p class="text-muted small">Add a few pieces from our collection to get started.</p>
+                        <button type="button" class="btn btn-primary mt-2" data-bs-dismiss="modal">Keep Browsing</button>
+                    </div>
+                    <div id="cart-items" class="cart-items"></div>
+                </div>
+                <div class="modal-footer" id="cart-summary" style="display: none;">
+                    <div class="cart-summary">
+                        <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+                        <div class="summary-row"><span>Shipping</span><span>Calculated at checkout</span></div>
+                        <div class="summary-row total"><span>Estimated Total</span><span id="cart-total">$0.00</span></div>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg" id="cart-checkout-btn">
+                        <i class="bi bi-lock-fill me-1"></i> Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="filters-overlay" id="filters-overlay" aria-hidden="true"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        <!-- Page Header -->
+        <header class="page-header" aria-labelledby="page-title">
+            <div class="page-header-image" aria-hidden="true">
+                <img src="images/look-essentials.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="page-header-content container">
+                <span class="section-eyebrow text-white-50">Cambodia Collection</span>
+                <h1 id="page-title" class="page-header-title">Our Collection</h1>
+                <p class="page-header-subtitle">Discover versatile essentials designed for comfort, quality, and effortless daily style.</p>
+            </div>
+        </header>
+
+        <!-- Shop Content -->
+        <section class="section" aria-label="Product catalog">
+            <div class="container">
+                <!-- Mobile Filters Toggle -->
+                <button type="button" class="mobile-filters-toggle d-lg-none" id="mobile-filters-toggle" aria-label="Open filters" aria-expanded="false">
+                    <i class="bi bi-sliders"></i>
+                    <span>Filter &amp; Refine</span>
+                    <span id="mobile-filter-count" class="badge bg-terracotta text-white" style="background: var(--color-accent); display: none;">0</span>
+                </button>
+
+                <div class="row g-4">
+                    <!-- Filters Sidebar (visible on desktop, slide-over drawer on mobile) -->
+                    <aside class="col-lg-3 filters-sidebar-col" aria-label="Product filters">
+                        <div class="filters-sidebar" id="filters-sidebar" role="complementary">
+                            <div class="filters-sidebar-header">
+                                <h2><i class="bi bi-sliders me-2 text-terracotta"></i>Filters</h2>
+                                <button type="button" class="filters-close-btn" id="filters-close" aria-label="Close filters">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+
+                            <!-- Category Filter -->
+                            <div class="filter-section">
+                                <h3 class="filter-title">Category</h3>
+                                <div class="filter-options">
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="all" data-filter-category="all" checked>
+                                        <span class="filter-option-label">All Products</span>
+                                        <span class="filter-count" id="count-all">8</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="T-Shirts" data-filter-category="T-Shirts">
+                                        <span class="filter-option-label">T-Shirts</span>
+                                        <span class="filter-count" id="count-tshirts">2</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="Shirts" data-filter-category="Shirts">
+                                        <span class="filter-option-label">Shirts</span>
+                                        <span class="filter-count" id="count-shirts">3</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="Pants" data-filter-category="Pants">
+                                        <span class="filter-option-label">Pants</span>
+                                        <span class="filter-count" id="count-pants">2</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="Shorts" data-filter-category="Shorts">
+                                        <span class="filter-option-label">Shorts</span>
+                                        <span class="filter-count" id="count-shorts">1</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Size Filter -->
+                            <div class="filter-section">
+                                <h3 class="filter-title">
+                                    <span>Size</span>
+                                    <a href="#" class="small fw-normal text-decoration-underline" data-info-modal="size-guide">Size Guide</a>
+                                </h3>
+                                <div class="filter-size-grid">
+                                    <label class="filter-chip-option"><input type="checkbox" value="S" data-filter-size><span class="filter-chip-box">S</span></label>
+                                    <label class="filter-chip-option"><input type="checkbox" value="M" data-filter-size><span class="filter-chip-box">M</span></label>
+                                    <label class="filter-chip-option"><input type="checkbox" value="L" data-filter-size><span class="filter-chip-box">L</span></label>
+                                    <label class="filter-chip-option"><input type="checkbox" value="XL" data-filter-size><span class="filter-chip-box">XL</span></label>
+                                    <label class="filter-chip-option"><input type="checkbox" value="28" data-filter-size><span class="filter-chip-box">28</span></label>
+                                    <label class="filter-chip-option"><input type="checkbox" value="30" data-filter-size><span class="filter-chip-box">30</span></label>
+                                    <label class="filter-chip-option"><input type="checkbox" value="32" data-filter-size><span class="filter-chip-box">32</span></label>
+                                    <label class="filter-chip-option"><input type="checkbox" value="34" data-filter-size><span class="filter-chip-box">34</span></label>
+                                    <label class="filter-chip-option"><input type="checkbox" value="36" data-filter-size><span class="filter-chip-box">36</span></label>
+                                </div>
+                            </div>
+
+                            <!-- Color Filter -->
+                            <div class="filter-section">
+                                <h3 class="filter-title">Color</h3>
+                                <div class="filter-color-grid">
+                                    <label class="filter-color-chip"><input type="checkbox" value="White" data-filter-color><span class="filter-color-dot" style="background:#FFFFFF"></span>White</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Black" data-filter-color><span class="filter-color-dot" style="background:#1E1D1B"></span>Black</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Navy" data-filter-color><span class="filter-color-dot" style="background:#1B2A4A"></span>Navy</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Gray" data-filter-color><span class="filter-color-dot" style="background:#808080"></span>Gray</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Beige" data-filter-color><span class="filter-color-dot" style="background:#EFE6D5"></span>Beige</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Light Blue" data-filter-color><span class="filter-color-dot" style="background:#9EC5E0"></span>Light Blue</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Dark Blue" data-filter-color><span class="filter-color-dot" style="background:#1B2A4A"></span>Dark Blue</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Olive" data-filter-color><span class="filter-color-dot" style="background:#6B8E5C"></span>Olive</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Khaki" data-filter-color><span class="filter-color-dot" style="background:#C3B091"></span>Khaki</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Cream" data-filter-color><span class="filter-color-dot" style="background:#F5EFE2"></span>Cream</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Forest Green" data-filter-color><span class="filter-color-dot" style="background:#2D5016"></span>Forest Green</label>
+                                    <label class="filter-color-chip"><input type="checkbox" value="Maroon" data-filter-color><span class="filter-color-dot" style="background:#800000"></span>Maroon</label>
+                                </div>
+                            </div>
+
+                            <!-- Price Filter -->
+                            <div class="filter-section">
+                                <h3 class="filter-title">Price Range (USD)</h3>
+                                <div class="price-range-inputs">
+                                    <div class="price-input-group">
+                                        <span>$</span>
+                                        <input type="number" id="price-min" value="0" min="0" max="100" step="1" aria-label="Minimum price">
+                                    </div>
+                                    <span class="text-muted">–</span>
+                                    <div class="price-input-group">
+                                        <span>$</span>
+                                        <input type="number" id="price-max" value="100" min="0" max="100" step="1" aria-label="Maximum price">
+                                    </div>
+                                </div>
+                                <div class="price-slider-stack">
+                                    <input type="range" id="price-slider-min" min="0" max="100" value="0" class="price-range-slider" aria-label="Minimum price slider">
+                                    <input type="range" id="price-slider-max" min="0" max="100" value="100" class="price-range-slider" aria-label="Maximum price slider">
+                                </div>
+                                <div class="price-preset-chips">
+                                    <button type="button" class="price-preset-btn" data-min="0" data-max="25">Under $25</button>
+                                    <button type="button" class="price-preset-btn" data-min="25" data-max="40">$25 – $40</button>
+                                    <button type="button" class="price-preset-btn" data-min="40" data-max="100">$40+</button>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-outline w-100" id="clear-filters" style="display: none;">
+                                <i class="bi bi-x-circle"></i> Clear All Filters
+                            </button>
+                        </div>
+                    </aside>
+
+                    <!-- Product Grid Column -->
+                    <div class="col-lg-9">
+                        <!-- Search & Sort Bar -->
+                        <div class="search-filter-bar" role="search" aria-label="Product search and sort">
+                            <div class="search-box">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                                <input type="search" id="search-input" placeholder="Search shirts, denim, linen..." aria-label="Search products" autocomplete="off">
+                                <button type="button" class="search-clear-btn" id="search-clear" aria-label="Clear search">
+                                    <i class="bi bi-x"></i>
+                                </button>
+                            </div>
+                            <select id="sort-select" class="sort-select" aria-label="Sort products">
+                                <option value="default">Sort: Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="newest">Newest First</option>
+                                <option value="name-az">Name: A to Z</option>
+                                <option value="name-za">Name: Z to A</option>
+                            </select>
+                            <div class="results-info" id="results-info" aria-live="polite">Showing 8 of 8 products</div>
+                        </div>
+
+                        <!-- Active Filters -->
+                        <div id="active-filters" class="active-filters-bar" aria-label="Active filters" style="display: none;"></div>
+
+                        <!-- Product Grid -->
+                        <div class="product-grid" id="shop-product-grid" role="list" aria-label="Products"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo" aria-label="Fashion Store Home">
+                        <img src="images/logo.svg" alt="" width="42" height="42" loading="lazy">
+                        <span>Fashion Store</span>
+                    </a>
+                    <p class="footer-desc">Modern everyday fashion for Cambodia. Quality fabrics and fair pricing delivered nationwide.</p>
+                    <div class="social-links" role="list" aria-label="Social media links">
+                        <a href="https://t.me/fashionstore_kh" target="_blank" rel="noopener" class="social-link" aria-label="Telegram" role="listitem"><i class="bi bi-telegram"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" aria-label="Facebook" role="listitem"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram" role="listitem"><i class="bi bi-instagram"></i></a>
+                        <a href="mailto:info@fashionstore.kh" class="social-link" aria-label="Email" role="listitem"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+
+                <nav class="footer-nav" aria-label="Shop links">
+                    <h3 class="footer-title">Shop</h3>
+                    <ul class="footer-links" role="list">
+                        <li><a href="shop.html">All Products</a></li>
+                        <li><a href="shop.html?category=T-Shirts">T-Shirts &amp; Hoodies</a></li>
+                        <li><a href="shop.html?category=Shirts">Shirts &amp; Jackets</a></li>
+                        <li><a href="shop.html?category=Pants">Pants &amp; Jeans</a></li>
+                        <li><a href="shop.html?category=Shorts">Shorts</a></li>
+                        <li><a href="shop.html?filter=newest">New Arrivals</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav" aria-label="Support links">
+                    <h3 class="footer-title">Support</h3>
+                    <ul class="footer-links" role="list">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html#faq">FAQ</a></li>
+                        <li><a href="#" data-info-modal="shipping-info">Shipping Info</a></li>
+                        <li><a href="#" data-info-modal="returns">Returns &amp; Exchanges</a></li>
+                        <li><a href="#" data-info-modal="size-guide">Size Guide</a></li>
+                        <li><a href="checkout.html#order-history-section">Track Order</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer-contact" aria-label="Contact information">
+                    <h3 class="footer-title">Contact</h3>
+                    <address class="footer-contact-item" style="font-style: normal;"><i class="bi bi-geo-alt"></i><span>Phnom Penh, Cambodia</span></address>
+                    <address class="footer-contact-item" style="font-style: normal;"><i class="bi bi-telephone"></i><span><a href="tel:+85512345678">+855 12 345 678</a></span></address>
+                    <address class="footer-contact-item" style="font-style: normal;"><i class="bi bi-envelope"></i><span><a href="mailto:info@fashionstore.kh">info@fashionstore.kh</a></span></address>
+                    <address class="footer-contact-item" style="font-style: normal;"><i class="bi bi-telegram"></i><span><a href="https://t.me/fashionstore_kh" target="_blank" rel="noopener">@fashionstore_kh</a></span></address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2026 Fashion Store Cambodia. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#" data-info-modal="privacy">Privacy Policy</a>
+                    <a href="#" data-info-modal="terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
