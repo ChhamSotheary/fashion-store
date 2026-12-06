@@ -1,11 +1,6 @@
-/* ============================================================
-   FASHION STORE - MAIN STYLESHEET
-   Editorial Cambodian Fashion E-Commerce Design System
-   ============================================================ */
+/* FASHION STORE - MAIN STYLESHEET */
 
-/* ============================================================
-   CSS CUSTOM PROPERTIES - DESIGN TOKENS
-   ============================================================ */
+/* CSS CUSTOM PROPERTIES - DESIGN TOKENS */
 :root {
   /* Colors */
   --color-warm-white: #FAF7F2;
@@ -125,9 +120,7 @@
   --z-toast: 1090;
 }
 
-/* ============================================================
-   TYPOGRAPHY BASE
-   ============================================================ */
+/* TYPOGRAPHY BASE */
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -211,9 +204,7 @@ a:hover {
   line-height: var(--lh-relaxed);
 }
 
-/* ============================================================
-   LAYOUT UTILITIES
-   ============================================================ */
+/* LAYOUT UTILITIES */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -263,9 +254,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   ANNOUNCEMENT BAR
-   ============================================================ */
+/* ANNOUNCEMENT BAR */
 .announcement-bar {
   background: var(--color-charcoal);
   color: var(--color-white);
@@ -327,9 +316,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   BUTTONS
-   ============================================================ */
+/* BUTTONS */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -449,9 +436,7 @@ a:hover {
   color: var(--color-text);
 }
 
-/* ============================================================
-   FORMS
-   ============================================================ */
+/* FORMS */
 .form-group {
   margin-bottom: var(--space-md);
 }
@@ -546,9 +531,7 @@ a:hover {
   display: block;
 }
 
-/* ============================================================
-   NAVIGATION
-   ============================================================ */
+/* NAVIGATION */
 .navbar {
   position: sticky;
   top: 0;
@@ -716,9 +699,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   HERO SECTION - SPLIT LAYOUT
-   ============================================================ */
+/* HERO SECTION - SPLIT LAYOUT */
 .hero-section {
   position: relative;
   padding: var(--space-3xl) 0 var(--space-4xl);
@@ -894,9 +875,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   PROMO BANNER SECTION
-   ============================================================ */
+/* PROMO BANNER SECTION */
 .promo-banner-section {
   padding: var(--space-xl) 0;
 }
@@ -971,9 +950,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   PRODUCT CARDS
-   ============================================================ */
+/* PRODUCT CARDS */
 .product-card {
   background: transparent;
   border: 0;
@@ -1289,9 +1266,7 @@ a:hover {
   border-radius: var(--radius-sm);
 }
 
-/* ============================================================
-   PRODUCT GRID
-   ============================================================ */
+/* PRODUCT GRID */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1661,9 +1636,7 @@ a:hover {
   border-radius: var(--radius-lg);
 }
 
-/* ============================================================
-   CATEGORY CARDS
-   ============================================================ */
+/* CATEGORY CARDS */
 .categories-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1737,9 +1710,7 @@ a:hover {
   margin: 0;
 }
 
-/* ============================================================
-   FILTERS SIDEBAR (SHOP PAGE)
-   ============================================================ */
+/* FILTERS SIDEBAR (SHOP PAGE) */
 .filters-sidebar {
   position: sticky;
   top: 90px;
@@ -2103,9 +2074,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   SORT AND SEARCH
-   ============================================================ */
+/* SORT AND SEARCH */
 .search-filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -2193,9 +2162,7 @@ a:hover {
   margin-left: auto;
 }
 
-/* ============================================================
-   CART & WISHLIST DRAWER MODALS
-   ============================================================ */
+/* CART & WISHLIST DRAWER MODALS */
 .cart-modal .modal-dialog,
 .drawer-modal .modal-dialog {
   max-width: 440px;
@@ -2472,9 +2439,7 @@ a:hover {
   width: 100%;
 }
 
-/* ============================================================
-   QUICK VIEW & UTILITY MODALS
-   ============================================================ */
+/* QUICK VIEW & UTILITY MODALS */
 .quick-view-modal .modal-content,
 .utility-modal .modal-content {
   border-radius: var(--radius-xl);
@@ -2509,9 +2474,7 @@ a:hover {
   font-weight: var(--fw-semibold);
 }
 
-/* ============================================================
-   TOAST NOTIFICATIONS
-   ============================================================ */
+/* TOAST NOTIFICATIONS */
 .toast-container {
   position: fixed;
   bottom: 1.5rem;
@@ -2623,9 +2586,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   SERVICE HIGHLIGHTS
-   ============================================================ */
+/* SERVICE HIGHLIGHTS */
 .services {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2723,9 +2684,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   NEWSLETTER CARD
-   ============================================================ */
+/* NEWSLETTER CARD */
 .newsletter-box {
   background: var(--color-white);
   border: 1px solid var(--color-border);
@@ -2739,9 +2698,7 @@ a:hover {
   margin: 0 auto;
 }
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
+/* FOOTER */
 .footer {
   background: var(--color-charcoal);
   color: var(--color-white);
@@ -2922,9 +2879,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   PAGE HEADER
-   ============================================================ */
+/* PAGE HEADER */
 .page-header {
   position: relative;
   min-height: 240px;
@@ -2977,9 +2932,7 @@ a:hover {
   margin: 0 auto;
 }
 
-/* ============================================================
-   ABOUT PAGE
-   ============================================================ */
+/* ABOUT PAGE */
 .about-story {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3508,9 +3461,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   CHECKOUT PAGE
-   ============================================================ */
+/* CHECKOUT PAGE */
 .checkout-steps {
   display: flex;
   justify-content: space-between;
@@ -4103,9 +4054,7 @@ a:hover {
   text-align: center;
 }
 
-/* ============================================================
-   ORDER HISTORY
-   ============================================================ */
+/* ORDER HISTORY */
 .order-history {
   border-top: 1px solid var(--color-border);
 }
@@ -4240,9 +4189,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   CONTACT PAGE
-   ============================================================ */
+/* CONTACT PAGE */
 .contact-info {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -4401,9 +4348,7 @@ a:hover {
   padding-left: 1.25rem;
 }
 
-/* ============================================================
-   CURRENCY SELECTOR
-   ============================================================ */
+/* CURRENCY SELECTOR */
 .currency-selector {
   display: inline-flex;
   align-items: center;
@@ -4433,9 +4378,7 @@ a:hover {
   outline: none;
 }
 
-/* ============================================================
-   MOBILE BOTTOM NAVIGATION
-   ============================================================ */
+/* MOBILE BOTTOM NAVIGATION */
 .mobile-bottom-nav {
   display: none;
 }
@@ -4501,9 +4444,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   ABOUT PAGE EDITORIAL REFRESH
-   ============================================================ */
+/* ABOUT PAGE EDITORIAL REFRESH */
 .about-page {
   --about-ink: #20342b;
   --about-paper: #f7f5ef;
@@ -5140,9 +5081,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   SHARED CARD FINISH
-   ============================================================ */
+/* SHARED CARD FINISH */
 .category-card,
 .contact-card,
 .value-card,
@@ -5257,9 +5196,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   CONTACT PAGE EDITORIAL REFRESH
-   ============================================================ */
+/* CONTACT PAGE EDITORIAL REFRESH */
 .contact-page .page-header {
   min-height: 360px;
   background:
@@ -5866,9 +5803,7 @@ a:hover {
   }
 }
 
-/* ============================================================
-   PRINT STYLES
-   ============================================================ */
+/* PRINT STYLES */
 @media print {
   .no-print,
   .announcement-bar,
