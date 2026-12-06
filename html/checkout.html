@@ -115,7 +115,7 @@
 
     <!-- Main Content -->
     <main id="main-content" role="main">
-        <header class="page-header" style="min-height: 200px;" aria-labelledby="checkout-title">
+        <header class="page-header" aria-labelledby="checkout-title">
             <div class="page-header-content container">
                 <span class="section-eyebrow text-white-50">Fast &amp; Secure</span>
                 <h1 id="checkout-title" class="page-header-title">Checkout</h1>
@@ -151,6 +151,7 @@
                         <!-- Step 1: Customer Information -->
                         <form id="checkout-form" class="checkout-form-section needs-validation" novalidate data-step="1">
                             <h3><i class="bi bi-person-fill me-2 text-terracotta"></i>Contact Information</h3>
+                            <p class="checkout-section-intro">Where should we send your order updates?</p>
 
                             <div class="row g-3">
                                 <div class="col-md-6">
@@ -296,6 +297,23 @@
 
                             <div id="checkout-items" class="order-items"></div>
 
+                            <div class="shipping-progress" aria-live="polite">
+                                <div class="shipping-progress-copy">
+                                    <i class="bi bi-truck" aria-hidden="true"></i>
+                                    <span id="shipping-progress-message">Free delivery on orders over $50</span>
+                                </div>
+                                <div
+                                    class="shipping-progress-track"
+                                    role="progressbar"
+                                    aria-label="Progress toward free delivery"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    aria-valuenow="0"
+                                >
+                                    <span class="shipping-progress-bar" id="shipping-progress-bar"></span>
+                                </div>
+                            </div>
+
                             <div class="promo-section" id="promo-section">
                                 <form id="promo-form" class="d-flex gap-2" novalidate>
                                     <input type="text" class="form-control" id="promo-code" placeholder="Promo code" aria-label="Promo code" autocomplete="off">
@@ -317,7 +335,7 @@
                             </div>
 
                             <div class="text-muted small mt-3 pt-3 border-top">
-                                <p class="mb-1"><i class="bi bi-shield-check me-1 text-terracotta"></i> Free delivery automatically unlocked over $50</p>
+                                <p class="mb-1"><i class="bi bi-shield-check me-1 text-terracotta"></i> Secure checkout with COD or KHQR</p>
                                 <p class="mb-1"><i class="bi bi-truck me-1 text-terracotta"></i> Estimated Delivery: <strong id="delivery-estimate">2–5 business days</strong></p>
                                 <p class="mb-0"><i class="bi bi-arrow-return-left me-1 text-terracotta"></i> 7-day hassle-free size exchange</p>
                             </div>

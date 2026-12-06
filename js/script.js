@@ -2054,7 +2054,12 @@ function initCheckoutSteps() {
     steps.forEach((step, i) => {
       step.classList.remove("active", "completed");
       if (i < stepIndex) step.classList.add("completed");
-      if (i === stepIndex) step.classList.add("active");
+      if (i === stepIndex) {
+        step.classList.add("active");
+        step.setAttribute("aria-current", "step");
+      } else {
+        step.removeAttribute("aria-current");
+      }
     });
 
     sections.forEach((section, i) => {
@@ -2126,12 +2131,16 @@ function validateCheckoutStep(stepIndex) {
     "input[required], select[required], textarea[required]",
   );
   let valid = true;
+  let firstInvalidInput = null;
 
   inputs.forEach((input) => {
     const isOk = input.checkValidity() && Boolean(input.value.trim());
     input.classList.toggle("is-invalid", !isOk);
     input.classList.toggle("is-valid", isOk);
-    if (!isOk) valid = false;
+    if (!isOk) {
+      valid = false;
+      if (!firstInvalidInput) firstInvalidInput = input;
+    }
   });
 
   if (stepIndex === 1) {
@@ -2147,6 +2156,8 @@ function validateCheckoutStep(stepIndex) {
 
   if (!valid) {
     showToast("Please complete all required fields accurately", "error");
+    firstInvalidInput.focus();
+    firstInvalidInput.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   return valid;
@@ -2324,6 +2335,30 @@ function updateCheckoutTotals() {
     shipping === 0 && subtotal > 0 ? "Free" : formatPrice(shipping),
   );
   setText("#checkout-total", formatPrice(total));
+
+  const progressMessage = $("#shipping-progress-message");
+  const progressTrack = $(".shipping-progress-track");
+  const progressBar = $("#shipping-progress-bar");
+  const progressContainer = $(".shipping-progress");
+  const isFreeDelivery = subtotal > 0 && shipping === 0;
+  const progress = isFreeDelivery
+    ? 100
+    : Math.min((subtotal / CONFIG.freeShippingThreshold) * 100, 100);
+
+  if (progressMessage) {
+    progressMessage.textContent = isFreeDelivery
+      ? "Free delivery unlocked"
+      : subtotal > 0
+        ? `Add ${formatPrice(CONFIG.freeShippingThreshold - subtotal)} more to unlock free delivery`
+        : `Free delivery on orders over ${formatPrice(CONFIG.freeShippingThreshold)}`;
+  }
+  if (progressTrack) {
+    progressTrack.setAttribute("aria-valuenow", String(Math.round(progress)));
+  }
+  if (progressBar) progressBar.style.width = `${progress}%`;
+  if (progressContainer) {
+    progressContainer.classList.toggle("is-unlocked", isFreeDelivery);
+  }
 
   const discountRow = $("#checkout-discount-row");
   if (discountRow) {

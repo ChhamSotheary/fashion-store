@@ -3530,6 +3530,14 @@ a:hover {
   z-index: 0;
 }
 
+.checkout-page .page-header {
+  min-height: 180px;
+}
+
+.checkout-page .page-header-content {
+  padding-block: 1.75rem;
+}
+
 .step {
   position: relative;
   z-index: 1;
@@ -3544,6 +3552,12 @@ a:hover {
 
 .step.completed {
   cursor: pointer;
+}
+
+.checkout-page .step:focus-visible {
+  outline: 3px solid rgba(143, 74, 43, 0.35);
+  outline-offset: 6px;
+  border-radius: var(--radius-sm);
 }
 
 .step-number {
@@ -3602,6 +3616,12 @@ a:hover {
   border-bottom: 1px solid var(--color-border);
 }
 
+.checkout-section-intro {
+  margin: -0.75rem 0 1.25rem;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
 .order-summary {
   position: sticky;
   top: 90px;
@@ -3624,6 +3644,58 @@ a:hover {
   margin-bottom: var(--space-md);
   max-height: 320px;
   overflow-y: auto;
+}
+
+.shipping-progress {
+  margin-bottom: var(--space-md);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.shipping-progress-copy {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  color: var(--color-accent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.shipping-progress-copy i {
+  font-size: 0.95rem;
+}
+
+.shipping-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-beige);
+}
+
+.shipping-progress-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width var(--transition-normal), background-color var(--transition-fast);
+}
+
+.shipping-progress.is-unlocked {
+  border-color: #b8d7c0;
+  background: var(--color-success-bg);
+}
+
+.shipping-progress.is-unlocked .shipping-progress-copy {
+  color: var(--color-success);
+}
+
+.shipping-progress.is-unlocked .shipping-progress-bar {
+  background: var(--color-success);
 }
 
 .order-item {
@@ -3724,6 +3796,11 @@ a:hover {
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: all var(--transition-fast);
+}
+
+.payment-option:focus-within {
+  outline: 3px solid rgba(143, 74, 43, 0.28);
+  outline-offset: 2px;
 }
 
 .payment-option:hover {
@@ -4135,6 +4212,31 @@ a:hover {
   .order-card-actions {
     width: 100%;
     justify-content: flex-end;
+  }
+}
+
+@media (max-width: 575px) {
+  .checkout-page .checkout-form-section,
+  .checkout-page .order-summary {
+    padding: 1.15rem;
+  }
+
+  .checkout-page [data-checkout-navigation] > .btn {
+    flex: 1;
+    min-height: 48px;
+  }
+
+  .checkout-steps {
+    gap: 0.25rem;
+  }
+
+  .step-number {
+    width: 36px;
+    height: 36px;
+  }
+
+  .checkout-steps::before {
+    top: 18px;
   }
 }
 
