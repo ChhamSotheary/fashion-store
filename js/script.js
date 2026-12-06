@@ -1,11 +1,6 @@
-/* ============================================================
-   FASHION STORE - MAIN JAVASCRIPT
-   Complete functionality for Cambodian Fashion E-Commerce
-   ============================================================ */
+// FASHION STORE - MAIN JAVASCRIPT
 
-// ============================================================
 // CONFIGURATION & CONSTANTS
-// ============================================================
 const CONFIG = {
   exchangeRate: 4000, // 1 USD = 4000 KHR
   defaultCurrency: "USD",
@@ -87,9 +82,7 @@ const CAMBODIAN_PROVINCES = [
   "Tbong Khmum",
 ];
 
-// ============================================================
 // PRODUCT DATA
-// ============================================================
 const PRODUCTS = [
   {
     id: 1,
@@ -273,9 +266,7 @@ const PRODUCTS = [
   },
 ];
 
-// ============================================================
 // BESPOKE EDITORIAL SVG FALLBACKS (when local images are absent)
-// ============================================================
 const SVG_CACHE = {};
 
 function createGarmentSvgDataUri(
@@ -401,9 +392,7 @@ function getProductImageSrc(product) {
   return product.image || getProductFallbackImage(product);
 }
 
-// ============================================================
 // UTILITY FUNCTIONS
-// ============================================================
 function formatPrice(price, currency = null) {
   const curr = currency || getCurrentCurrency();
   if (curr === "KHR") {
@@ -503,9 +492,7 @@ function $$(selector, context = document) {
   return Array.from(context.querySelectorAll(selector));
 }
 
-// ============================================================
 // CART MANAGEMENT
-// ============================================================
 const Cart = {
   getCart() {
     try {
@@ -664,9 +651,7 @@ const Cart = {
   },
 };
 
-// ============================================================
 // WISHLIST MANAGEMENT
-// ============================================================
 const Wishlist = {
   getWishlist() {
     try {
@@ -745,9 +730,7 @@ const Wishlist = {
   },
 };
 
-// ============================================================
 // SHARED MODALS INJECTION (Wishlist, Quick View, Utility Info)
-// ============================================================
 function ensureGlobalModals() {
   // 1. Wishlist Drawer Modal
   if (!$("#wishlistModal")) {
@@ -908,9 +891,7 @@ function initInfoLinks() {
   });
 }
 
-// ============================================================
 // CURRENCY MANAGEMENT
-// ============================================================
 function updateCurrencyDisplay() {
   const currency = getCurrentCurrency();
   $$("[data-currency-selector]").forEach((select) => {
@@ -937,9 +918,7 @@ function initCurrencySelector() {
   });
 }
 
-// ============================================================
 // PRODUCT RENDERING & QUICK VIEW
-// ============================================================
 function createProductCard(product, options = {}) {
   const { showAddToCart = true, showWishlist = true } = options;
   const price = product.salePrice || product.price;
@@ -1307,9 +1286,7 @@ function attachProductCardEvents(scope = document) {
   });
 }
 
-// ============================================================
 // SHOP PAGE FUNCTIONALITY
-// ============================================================
 const shopState = {
   searchQuery: "",
   selectedCategory: "all",
@@ -1738,9 +1715,7 @@ function sortProducts(products, sortBy) {
   }
 }
 
-// ============================================================
 // CART DRAWER & WISHLIST DRAWER
-// ============================================================
 function renderCart() {
   const container = $("#cart-items");
   const emptyState = $("#cart-empty");
@@ -1966,9 +1941,7 @@ function initWishlistModal() {
   }
 }
 
-// ============================================================
 // CHECKOUT PAGE FUNCTIONALITY
-// ============================================================
 const checkoutState = {
   promoCode: null,
   promoDiscount: 0,
@@ -2645,9 +2618,7 @@ function showReceiptModal(order) {
   modalEl.addEventListener("hidden.bs.modal", () => modalEl.remove());
 }
 
-// ============================================================
 // ORDER HISTORY
-// ============================================================
 function renderOrderHistory() {
   const container = $("#order-history-list");
   if (!container) return;
@@ -2786,9 +2757,7 @@ function formatDate(dateString) {
   });
 }
 
-// ============================================================
 // CONTACT FORM, FAQ, NEWSLETTER
-// ============================================================
 function initContactForm() {
   const form = $("#contact-form");
   if (!form) return;
@@ -2876,9 +2845,7 @@ function initNewsletter() {
   });
 }
 
-// ============================================================
 // SMOOTH SCROLL, NAVBAR, MOBILE MENU
-// ============================================================
 function initMobileNavigation() {
   if ($("#mobile-bottom-nav")) return;
 
@@ -2959,9 +2926,7 @@ function initMobileMenu() {
   );
 }
 
-// ============================================================
 // HOME PAGE SPECIFIC
-// ============================================================
 function initHomePage() {
   const featuredContainer = $("#featured-products-grid");
   if (featuredContainer) {
@@ -3015,9 +2980,7 @@ function initHomePage() {
   }
 }
 
-// ============================================================
 // ABOUT PAGE
-// ============================================================
 function initAboutPage() {
   const aboutPage = $(".about-page");
   if (!aboutPage) return;
@@ -3052,9 +3015,7 @@ function initAboutPage() {
   });
 }
 
-// ============================================================
 // SCROLL ANIMATIONS & IMAGE FALLBACKS
-// ============================================================
 function initScrollAnimations() {
   const animatedEls = $$("[data-animate]");
   if (animatedEls.length === 0) return;
@@ -3096,9 +3057,7 @@ function applyEditorialImageFallbacks() {
   });
 }
 
-// ============================================================
 // INITIALIZATION
-// ============================================================
 document.addEventListener("DOMContentLoaded", () => {
   ensureGlobalModals();
   initCurrencySelector();
